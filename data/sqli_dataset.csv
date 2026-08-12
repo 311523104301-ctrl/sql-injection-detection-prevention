@@ -1,0 +1,52 @@
+text,label
+"hello",0
+"hello world",0
+"admin",0
+"student",0
+"john",0
+"john123",0
+"welcome",0
+"normal login",0
+"normal search",0
+"search laptop",0
+"search phone",0
+"computer science",0
+"database project",0
+"college student",0
+"flask application",0
+"sql database",0
+"user login",0
+"my username is admin",0
+"password reset",0
+"view profile",0
+"' OR 1=1 --",1
+"' OR '1'='1",1
+"' OR 'a'='a",1
+"' UNION SELECT username,password FROM users --",1
+"' UNION SELECT NULL,NULL --",1
+"UNION SELECT username FROM users",1
+"UNION SELECT password FROM users",1
+"' AND 1=1 --",1
+"' AND 1=2 --",1
+"' OR 1=1#",1
+"admin' --",1
+"admin' #",1
+"admin' OR '1'='1",1
+"admin' OR 1=1 --",1
+"' DROP TABLE users --",1
+"DROP TABLE users",1
+"DELETE FROM users",1
+"INSERT INTO users VALUES",1
+"SLEEP(5)",1
+"' AND SLEEP(5) --",1
+"WAITFOR DELAY",1
+"BENCHMARK(1000000,MD5(1))",1
+"' OR EXISTS(SELECT * FROM users) --",1
+"' UNION ALL SELECT NULL --",1
+"' UNION SELECT username, password FROM users --",1
+"' UNION SELECT username, email FROM users --",1
+"' OR 1=1 LIMIT 1 --",1
+"SELECT * FROM users WHERE username='admin'",1
+"' OR EXISTS(SELECT 1 FROM users) --",1
+"1' ORDER BY 1 --",1
+"1' ORDER BY 2 --",1

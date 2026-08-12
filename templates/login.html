@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h1>Login</h1>
+    <form method="post">
+        <label>Username</label>
+        <input name="username" required placeholder="admin or student">
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button class="button" type="submit">Login</button>
+    </form>
+    <div class="hint">
+        <strong>Demo credentials</strong><br>
+        Admin: <code>admin</code> / <code>Admin@123</code><br>
+        User: <code>student</code> / <code>Student@123</code>
+    </div>
+</div>
+{% endblock %}

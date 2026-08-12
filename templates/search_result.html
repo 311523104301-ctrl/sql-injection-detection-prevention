@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search Result</h1>
+<div class="card">
+    <p>Search term: <code>{{ term }}</code></p>
+    <p>ML probability: <strong>{{ "%.1f"|format(analysis.ml_probability * 100) }}%</strong></p>
+    <p>Anomaly score: <strong>{{ analysis.anomaly_score }}</strong></p>
+</div>
+
+<div class="card">
+    <h2>Matches</h2>
+    <table>
+        <tr><th>ID</th><th>Username</th><th>Role</th><th>Created</th></tr>
+        {% for row in results %}
+        <tr><td>{{ row.id }}</td><td>{{ row.username }}</td><td>{{ row.role }}</td><td>{{ row.created_at }}</td></tr>
+        {% else %}
+        <tr><td colspan="4">No matching users.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

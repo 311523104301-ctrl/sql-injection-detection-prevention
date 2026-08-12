@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Security Event Log</h1>
+<div class="card table-wrap">
+<table>
+<tr><th>ID</th><th>Time</th><th>IP</th><th>Endpoint</th><th>Input</th><th>Detection</th><th>Severity</th><th>Risk</th><th>ML</th><th>Action</th></tr>
+{% for e in logs %}
+<tr>
+<td>{{ e.id }}</td><td>{{ e.timestamp }}</td><td>{{ e.ip_address }}</td><td>{{ e.endpoint }}</td>
+<td class="wrap">{{ e.input_value }}</td><td>{{ e.detection_type }}</td>
+<td><span class="badge {{ e.severity|lower }}">{{ e.severity }}</span></td>
+<td>{{ "%.0f"|format(e.risk_score * 100) }}%</td>
+<td>{{ "%.0f"|format(e.ml_probability * 100) }}%</td><td>{{ e.action }}</td>
+</tr>
+{% else %}
+<tr><td colspan="10">No events.</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Security Dashboard</h1>
+<p>Signed in as <strong>{{ session.get("username") }}</strong> ({{ session.get("role") }})</p>
+
+<div class="stats">
+    <div class="stat"><span>{{ stats.total }}</span><small>Total events</small></div>
+    <div class="stat"><span>{{ stats.blocked }}</span><small>Blocked</small></div>
+    <div class="stat"><span>{{ stats.high }}</span><small>High severity</small></div>
+    <div class="stat"><span>{{ stats.medium }}</span><small>Medium severity</small></div>
+</div>
+
+<div class="card">
+    <h2>Secure Search</h2>
+    <p>Normal input is passed through the detector and then to a parameterized query.</p>
+    <form method="post" action="{{ url_for('search') }}" class="search-form">
+        <input name="search" required placeholder="e.g. admin">
+        <button class="button" type="submit">Analyze &amp; Search</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Recent Events</h2>
+    <div class="table-wrap">
+    <table>
+        <tr><th>Time</th><th>Endpoint</th><th>Detection</th><th>Severity</th><th>Risk</th><th>ML</th><th>Action</th></tr>
+        {% for e in recent %}
+        <tr>
+            <td>{{ e.timestamp }}</td>
+            <td>{{ e.endpoint }}</td>
+            <td>{{ e.detection_type }}</td>
+            <td><span class="badge {{ e.severity|lower }}">{{ e.severity }}</span></td>
+            <td>{{ "%.0f"|format(e.risk_score * 100) }}%</td>
+            <td>{{ "%.0f"|format(e.ml_probability * 100) }}%</td>
+            <td>{{ e.action }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">No events yet.</td></tr>
+        {% endfor %}
+    </table>
+    </div>
+</div>
+{% endblock %}

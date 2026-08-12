@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="tag">AI / ML + Rule Engine + Prevention</span>
+        <h1>SQL Injection Detection &amp; Prevention System</h1>
+        <p>
+            A college-project implementation based on the supplied layered
+            architecture: request inspection, ML classification, signature
+            matching, anomaly telemetry, logging, prevention, administration,
+            and incident reporting.
+        </p>
+        <a class="button" href="{{ url_for('login') }}">Open Application</a>
+    </div>
+</section>
+
+<div class="grid">
+    <div class="card"><h3>AI/ML Detection</h3><p>TF-IDF character n-grams with Logistic Regression classify inputs as normal or SQL injection.</p></div>
+    <div class="card"><h3>Signature Matching</h3><p>Known suspicious patterns are matched before database access.</p></div>
+    <div class="card"><h3>Anomaly Detection</h3><p>A lightweight telemetry score highlights unusual query characteristics.</p></div>
+    <div class="card"><h3>Prevention</h3><p>Parameterized queries keep user data separate from SQL commands.</p></div>
+    <div class="card"><h3>Logging &amp; Alerts</h3><p>IP, endpoint, severity, risk score, action, ML probability and anomaly score are recorded.</p></div>
+    <div class="card"><h3>Admin Response</h3><p>Administrators can inspect logs, create incidents, export CSV data, and review model metrics.</p></div>
+</div>
+
+{% if model %}
+<div class="card">
+    <h3>Current ML model</h3>
+    <p><strong>{{ model.model }}</strong></p>
+    <p>Training samples: {{ model.samples }} | Validation accuracy: {{ "%.2f"|format(model.accuracy * 100) }}%</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>ML Model Information</h1>
+<div class="card">
+    {% if metadata %}
+        <p><strong>Model:</strong> {{ metadata.model }}</p>
+        <p><strong>Training samples:</strong> {{ metadata.samples }}</p>
+        <p><strong>Validation accuracy:</strong> {{ "%.2f"|format(metadata.accuracy * 100) }}%</p>
+        <p><strong>Labels:</strong> {{ metadata.labels }}</p>
+        <h3>Why this model?</h3>
+        <p>
+            Character n-grams are useful for short web inputs because SQL
+            syntax often differs from normal language at the character level.
+            Logistic Regression is lightweight and easy to explain in a viva.
+        </p>
+    {% else %}
+        <p>Model not trained yet. Run <code>python ml/train_model.py</code>.</p>
+    {% endif %}
+</div>
+{% endblock %}
